@@ -306,10 +306,133 @@
 /* ---------- hero email: copy the address too, in case no mail app is set up ---------- */
 (function () {
   var a = document.getElementById('hero-email'); if (!a) return;
+  var label = a.querySelector('span');
   a.addEventListener('click', function () {
-    var addr = a.getAttribute('data-email'), label = a.textContent;
+    var addr = a.getAttribute('data-email');
     try { if (navigator.clipboard) navigator.clipboard.writeText(addr); } catch (e) {}
-    a.textContent = 'Copied ' + addr; a.classList.add('solid');
-    setTimeout(function () { a.textContent = label; a.classList.remove('solid'); }, 2200);
+    label.textContent = 'Copied ' + addr;
+    setTimeout(function () { label.textContent = 'Email'; }, 2200);
   });
+})();
+
+/* ---------- project drum: a 3D cylinder of six panels ---------- */
+(function () {
+  var stage = document.querySelector('.drum-stage'); if (!stage) return;
+  var drum = stage.querySelector('.drum'), ring = stage.querySelector('.drum-ring');
+  var panels = [].slice.call(ring.querySelectorAll('.panel')), N = panels.length, STEP = 360 / N;
+  var cap = document.querySelector('.drum-caption'), hookEl = cap.querySelector('.dc-hook'), link = cap.querySelector('.dc-link'), linkText = link.querySelector('span');
+  var dots = [].slice.call(document.querySelectorAll('.drum-dot'));
+  var root = document.documentElement;
+  var reduced = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || root.classList.contains('static');
+
+  var angle = reduced ? 0 : 150, target = 0, front = -1, raf = 0, last = 0;
+  var inView = true, hovering = false, holdUntil = 0, nextAuto = 0, AUTO_MS = 4200;
+
+  function mod(n, m) { return ((n % m) + m) % m; }
+  function idxFor(a) { return mod(Math.round(-a / STEP), N); }
+  function angleFor(i) { var d = -i * STEP; return d + 360 * Math.round((target - d) / 360); }
+
+  function setFront(f) {
+    front = f;
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === f ? 'true' : 'false'); });
+    var p = panels[f];
+    function swap() {
+      hookEl.textContent = p.getAttribute('data-hook');
+      linkText.textContent = p.querySelector('.panel-name').textContent;
+      link.setAttribute('href', p.getAttribute('href'));
+      cap.classList.remove('swap');
+    }
+    if (reduced) { swap(); return; }
+    cap.classList.add('swap'); clearTimeout(setFront.t); setFront.t = setTimeout(swap, 180);
+  }
+
+  function render() {
+    ring.style.setProperty('--angle', angle.toFixed(3));
+    panels.forEach(function (p, i) {
+      var rel = mod(i * STEP + angle + 180, 360) - 180;          // 0 = facing the viewer
+      var c = Math.cos(rel * Math.PI / 180);
+      p.style.setProperty('--shade', Math.max(0, (1 - c) * .34).toFixed(3));
+      var isFront = Math.abs(rel) < STEP / 2;
+      p.tabIndex = isFront ? 0 : -1;
+      p.setAttribute('aria-hidden', isFront ? 'false' : 'true');
+    });
+    var f = idxFor(angle); if (f !== front) setFront(f);
+  }
+
+  /* motion: ease the angle toward the target; drag writes the angle directly */
+  var dragging = false;
+  function tick(now) {
+    raf = 0;
+    var dt = last ? Math.min(64, now - last) : 16; last = now;
+    if (!dragging) {
+      if (!reduced && inView && !hovering && now > holdUntil && document.visibilityState !== 'hidden') {
+        if (!nextAuto) nextAuto = now + AUTO_MS;
+        if (now >= nextAuto) { target -= STEP; nextAuto = now + AUTO_MS; }
+      } else nextAuto = 0;
+      var d = target - angle;
+      angle = Math.abs(d) < .01 ? target : angle + d * (1 - Math.exp(-dt / 140));
+    }
+    render();
+    if (inView) raf = requestAnimationFrame(tick); else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  function hold(ms) { holdUntil = performance.now() + (ms || 9000); nextAuto = 0; }
+  function go(i) { target = angleFor(mod(i, N)); hold(); if (reduced) angle = target; render(); kick(); }
+  function step(n) { target = Math.round(target / STEP) * STEP - n * STEP; hold(); if (reduced) angle = target; render(); kick(); }
+
+  document.querySelector('.drum-next').addEventListener('click', function () { step(1); });
+  document.querySelector('.drum-prev').addEventListener('click', function () { step(-1); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+
+  drum.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target === drum) { e.preventDefault(); panels[front].click(); }
+  });
+  drum.addEventListener('focusin', function () { hovering = true; });
+  drum.addEventListener('focusout', function () { hovering = false; hold(4000); });
+  stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+  stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; hold(2500); } });
+
+  /* drag / swipe with inertia, then snap to the nearest panel */
+  var x0 = 0, a0 = 0, moved = false, samples = [], pid = null;
+  function degPerPx() { return STEP / (panels[0].offsetWidth * 1.15); }
+  drum.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    pid = e.pointerId; x0 = e.clientX; a0 = angle; moved = false; samples = [{ t: e.timeStamp, a: angle }];
+  });
+  drum.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 6) { moved = true; dragging = true; drum.classList.add('dragging'); try { drum.setPointerCapture(pid); } catch (er) {} }
+    if (!moved) return;
+    angle = a0 + dx * degPerPx(); target = angle;
+    samples.push({ t: e.timeStamp, a: angle }); if (samples.length > 6) samples.shift();
+    render();
+  });
+  function release(e) {
+    if (e.pointerId !== pid) return;
+    pid = null;
+    if (!moved) return;
+    dragging = false; drum.classList.remove('dragging');
+    var s0 = samples[0], s1 = samples[samples.length - 1], v = s1.t > s0.t ? (s1.a - s0.a) / (s1.t - s0.t) : 0;   // deg per ms
+    target = Math.round((angle + v * 260) / STEP) * STEP;
+    hold(); if (reduced) angle = target; kick();
+  }
+  drum.addEventListener('pointerup', release);
+  drum.addEventListener('pointercancel', release);
+  // a drag is not a click; a side panel turns to the front instead of opening
+  ring.addEventListener('click', function (e) {
+    var p = e.target.closest('.panel'); if (!p) return;
+    if (moved) { e.preventDefault(); moved = false; return; }
+    var i = panels.indexOf(p);
+    if (i !== front) { e.preventDefault(); go(i); }
+  });
+  panels.forEach(function (p) { p.addEventListener('dragstart', function (e) { e.preventDefault(); }); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { en.forEach(function (x) { inView = x.isIntersecting; if (inView) kick(); }); }, { threshold: .1 }).observe(stage);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') kick(); });
+  render(); kick();
 })();

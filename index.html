@@ -6,8 +6,7 @@
 <title>Terrence Lei — Mechanical Engineer</title>
 <meta name="description" content="Terrence Lei is a UC Santa Barbara mechanical engineering and statistics student building robots, rockets, and the test systems that prove them. Open to new-grad mechanical and robotics roles from June 2027.">
 <meta name="author" content="Terrence Lei">
-<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121512" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://terrencelei.github.io/">
 
 <meta property="og:type" content="website">
@@ -22,21 +21,21 @@
 <meta name="twitter:description" content="Robots, rockets, and the test systems that prove them.">
 <meta name="twitter:image" content="https://terrencelei.github.io/assets/placeholders/og.svg">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF6B1A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='800' font-size='30' fill='%231B1B1F'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1D1F'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='600' font-size='28' fill='%23FFFFFF'%3ETL%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=202610182015">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611301745">
 
 <script>
-  /* set theme before first paint; ?theme=dark|light overrides for testing */
+  /* light by default; the toggle (saved) or ?theme=dark|light switches it */
   (function () {
     var d = document.documentElement, t = null;
     d.classList.add('js');
     try { t = new URLSearchParams(location.search).get('theme'); } catch (e) {}
     if (t !== 'dark' && t !== 'light') { try { t = localStorage.getItem('theme'); } catch (e) { t = null; } }
-    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+    d.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
   })();
 </script>
 </head>
@@ -45,10 +44,7 @@
 
 <header class="nav" id="top">
   <div class="nav-inner">
-    <a class="logo" href="#top" aria-label="Terrence Lei, back to top">
-      <span class="logo-mark" aria-hidden="true">TL</span>
-      <span class="logo-text">Terrence Lei</span>
-    </a>
+    <a class="logo" href="#top" aria-label="Terrence Lei, back to top">Terrence Lei</a>
     <nav class="nav-links" id="nav-links" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#about">About</a>
@@ -57,87 +53,101 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="pill-btn solid" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch color theme">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
       </button>
+      <a class="btn small" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
       </button>
     </div>
   </div>
 </header>
 
 <main>
-<!-- ============ HERO ============ -->
+<!-- ============ HERO + PROJECT DRUM ============ -->
 <section class="hero" aria-labelledby="hero-name">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="hero-hello"><span class="dot" aria-hidden="true"></span>Open to new-grad roles from June 2027</p>
-      <h1 class="hero-name" id="hero-name" aria-label="Terrence Lei">
-        <span class="line" aria-hidden="true"><span class="ch" style="--i:0">T</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">r</span><span class="ch" style="--i:3">r</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">n</span><span class="ch" style="--i:6">c</span><span class="ch" style="--i:7">e</span></span>
-        <span class="line" aria-hidden="true"><span class="ch" style="--i:9">L</span><span class="ch" style="--i:10">e</span><span class="ch" style="--i:11">i</span><span class="ch" style="--i:12">.</span></span>
-      </h1>
-      <p class="hero-lede">Mechanical engineer building robots, rockets, and the test systems that prove them.</p>
-      <ul class="chips" aria-label="Quick facts">
-        <li class="chip">MechE + Stats &amp; DS</li>
-        <li class="chip">Class of 2027</li>
-        <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Campbell, CA</li>
-      </ul>
-      <div class="hero-cta">
-        <a class="pill-btn solid" href="#work">View work</a>
-        <a class="pill-btn ink" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="pill-btn" href="https://www.linkedin.com/in/terrencelei" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="pill-btn" href="https://github.com/terrencelei" target="_blank" rel="noopener">GitHub</a>
-        <a class="pill-btn" id="hero-email" href="mailto:terrencelei@ucsb.edu" data-email="terrencelei@ucsb.edu" title="Opens your mail app, and copies the address">Email</a>
-      </div>
+  <div class="wrap hero-head">
+    <img class="hero-avatar" src="assets/headshot.jpg" width="800" height="1000" alt="Terrence Lei">
+    <h1 class="hero-name" id="hero-name">Terrence Lei.</h1>
+    <p class="hero-lede">Mechanical engineer building robots, rockets, and the test systems that prove them.</p>
+    <p class="hero-meta">MechE + Stats &amp; DS at UC Santa Barbara · Open to new-grad roles from June 2027</p>
+    <div class="hero-cta">
+      <a class="btn" href="#applied-materials">See the work</a>
+      <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
+    <div class="hero-links">
+      <a class="link-more" href="https://www.linkedin.com/in/terrencelei" target="_blank" rel="noopener">LinkedIn <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link-more" href="https://github.com/terrencelei" target="_blank" rel="noopener">GitHub <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link-more" id="hero-email" href="mailto:terrencelei@ucsb.edu" data-email="terrencelei@ucsb.edu" title="Opens your mail app, and copies the address"><span>Email</span> <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
 
-    <div class="hero-art">
-      <div class="arch">
-        <img src="assets/headshot.jpg" width="800" height="1000" alt="Terrence Lei, headshot in a maroon quarter-zip against a navy background">
+  <div class="drum-stage" id="work" role="region" aria-roledescription="carousel" aria-label="Featured projects. Drag, swipe or use the arrow keys to turn.">
+    <div class="drum" tabindex="0">
+      <div class="drum-ring">
+          <a class="panel" href="#applied-materials" style="--i:0" data-hook="One motor, two distinct motions." data-meta="Internship · 2026">
+            <span class="panel-img"><img src="assets/amat-fab.jpg" alt="Technicians in cleanroom gowns beside Applied Materials wafer-processing tools" style="object-position:center 20%" loading="eager" decoding="async" draggable="false"></span>
+            <span class="panel-text"><span class="panel-name">Applied Materials</span><span class="panel-meta">Internship · 2026</span></span>
+          </a>
+          <a class="panel" href="#northrop-grumman" style="--i:1" data-hook="Finding out why assemblies fail, then designing the fix." data-meta="Internship · 2025">
+            <span class="panel-img"><img src="assets/cygnus-flight.jpg" alt="Cygnus spacecraft in free flight with its two round solar arrays deployed" style="object-position:center" loading="eager" decoding="async" draggable="false"></span>
+            <span class="panel-text"><span class="panel-name">Northrop Grumman</span><span class="panel-meta">Internship · 2025</span></span>
+          </a>
+          <a class="panel" href="#genentech" style="--i:2" data-hook="An xArm 6 that scoops, taps and stops on target." data-meta="Senior capstone · 2026–27">
+            <span class="panel-img"><img src="assets/moveit-rviz.jpg" alt="RViz with the MoveIt planning panel and robot arms" style="object-position:center" loading="eager" decoding="async" draggable="false"></span>
+            <span class="panel-text"><span class="panel-name">Genentech capstone</span><span class="panel-meta">Senior capstone · 2026–27</span></span>
+          </a>
+          <a class="panel" href="#begley-lab" style="--i:3" data-hook="Teaching a robot arm to run materials tests on its own." data-meta="Research · 2026">
+            <span class="panel-img"><img src="assets/begley-test-poster.jpg" alt="Robot arm on an optical breadboard moving test samples" style="object-position:center 35%" loading="eager" decoding="async" draggable="false"></span>
+            <span class="panel-text"><span class="panel-name">Begley Lab</span><span class="panel-meta">Research · 2026</span></span>
+          </a>
+          <a class="panel" href="#rocket" style="--i:4" data-hook="It's Just Rocket Science." data-meta="Gaucho Rocket Project · 2024–26">
+            <span class="panel-img contain"><img src="assets/halo-render.jpg" alt="CAD render of the HALO vertical take-off, vertical landing vehicle" style="object-position:center" loading="eager" decoding="async" draggable="false"></span>
+            <span class="panel-text"><span class="panel-name">HALO hopper</span><span class="panel-meta">Gaucho Rocket Project · 2024–26</span></span>
+          </a>
+          <a class="panel" href="#shopping-cart" style="--i:5" data-hook="A cart that picks one shopper out of a crowd and follows, with all of the intelligence on board." data-meta="Junior capstone · 2026">
+            <span class="panel-img"><img src="assets/cart-photo.jpg" alt="The finished autonomous shopping cart" style="object-position:center" loading="eager" decoding="async" draggable="false"></span>
+            <span class="panel-text"><span class="panel-name">Autonomous Shopping Cart</span><span class="panel-meta">Junior capstone · 2026</span></span>
+          </a>
       </div>
     </div>
+  </div>
+  <div class="wrap drum-ui">
+    <button class="round-btn drum-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="drum-caption" aria-live="polite">
+      <p class="dc-hook">One motor, two distinct motions.</p>
+      <a class="link-more dc-link" href="#applied-materials"><span>Applied Materials</span> <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <button class="round-btn drum-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="drum-dots">
+      <button class="drum-dot" type="button" aria-label="Show Applied Materials" data-i="0"></button>
+      <button class="drum-dot" type="button" aria-label="Show Northrop Grumman" data-i="1"></button>
+      <button class="drum-dot" type="button" aria-label="Show Genentech capstone" data-i="2"></button>
+      <button class="drum-dot" type="button" aria-label="Show Begley Lab" data-i="3"></button>
+      <button class="drum-dot" type="button" aria-label="Show HALO hopper" data-i="4"></button>
+      <button class="drum-dot" type="button" aria-label="Show Autonomous Shopping Cart" data-i="5"></button>
   </div>
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-label="Tools I use">
-  <div class="marquee-track">
-    <ul>
-      <li>SolidWorks</li><li>Fusion 360</li><li>Creo</li><li>NX</li><li>Teamcenter</li><li>Ansys CFX</li><li>MSC Adams</li><li>Simulink</li><li>GD&amp;T</li><li>ROS 2</li><li>Python</li><li>C/C++</li><li>MATLAB</li><li>SQL</li><li>PyTorch</li><li>LabVIEW</li><li>Machining</li><li>3D printing</li><li>Soldering</li>
-    </ul>
-    <ul aria-hidden="true">
-      <li>SolidWorks</li><li>Fusion 360</li><li>Creo</li><li>NX</li><li>Teamcenter</li><li>Ansys CFX</li><li>MSC Adams</li><li>Simulink</li><li>GD&amp;T</li><li>ROS 2</li><li>Python</li><li>C/C++</li><li>MATLAB</li><li>SQL</li><li>PyTorch</li><li>LabVIEW</li><li>Machining</li><li>3D printing</li><li>Soldering</li>
-    </ul>
-  </div>
-</div>
-
 <!-- ============ WORK ============ -->
-<section id="work" aria-labelledby="work-title">
-  <div class="wrap sec" style="padding-bottom:40px">
-    <div class="sec-head work-head reveal">
-      <h2 class="sec-title" id="work-title">Selected work</h2>
-      <p class="sec-intro">Six projects, from flight hardware to lab automation. Each diagram is a simplified illustration of the idea, drawn without proprietary detail.</p>
-    </div>
-  </div>
+<section class="work" aria-label="Projects">
 
   <!-- 01 APPLIED MATERIALS -->
-  <article class="chapter tint first" id="applied-materials" aria-labelledby="ch2-title">
+  <article class="chapter" id="applied-materials" aria-labelledby="ch2-title">
     <div class="wrap">
       <div class="ch-top reveal">
-        <span class="ch-num" aria-hidden="true">01</span>
         <div>
-          <p class="ch-kind">Internship</p>
           <h3 class="ch-title ch-title-logo" id="ch2-title"><img src="assets/logos/applied-materials.svg" alt="Applied Materials"></h3>
-          <p class="ch-role"><b>Technical Project Management Intern</b>, Jun – Sep 2026, Santa Clara, CA</p>
+          <p class="ch-hook">One motor, two distinct motions.</p>
+          <p class="ch-role">Internship · <b>Technical Project Management Intern</b>, Jun – Sep 2026, Santa Clara, CA</p>
         </div>
       </div>
       <div class="ch-body">
         <div class="ch-col ch-copy-col">
         <div class="ch-copy reveal">
-          <p class="ch-hook">One motor, two distinct motions.</p>
           <p class="ch-prose">I owned a motorized L-motion gate actuator from concept through development: one motor lifts the gate across the port, then presses it onto the seat.</p>
           <ul class="bullets">
             <li>Patent-pending design: gear and linkage train, backlash control, and a manual lock-and-release for power loss.</li>
@@ -148,7 +158,6 @@
             <figure class="photo fill reveal"><img style="object-position:center 20%" src="assets/amat-fab.jpg" width="1200" height="900" loading="lazy" alt="Two technicians in cleanroom gowns in front of Applied Materials wafer-processing tools at the Maydan Technology Center"><figcaption>Applied Materials cleanroom · photo U.S. State Dept.</figcaption></figure>
         </div>
         <div class="ch-col ch-media-col">
-          <span class="sticker ch-sticker" aria-hidden="true">Patent pending</span>
           <figure class="fig-card explainer reveal" style="margin:0">
             <svg id="am-scene" viewBox="0 0 520 320" role="img" aria-labelledby="am-t am-d">
               <title id="am-t">Single-motor L-motion actuator explainer</title>
@@ -256,17 +265,15 @@
   <article class="chapter block flip" id="northrop-grumman" aria-labelledby="ch3-title">
     <div class="wrap">
       <div class="ch-top reveal">
-        <span class="ch-num" aria-hidden="true">02</span>
         <div>
-          <p class="ch-kind">Internship</p>
           <h3 class="ch-title ch-title-logo" id="ch3-title"><img src="assets/logos/northrop-grumman.svg" alt="Northrop Grumman"></h3>
-          <p class="ch-role"><b>Mechanical Engineering Intern</b>, Jun – Aug 2025, Goleta, CA</p>
+          <p class="ch-hook">Finding out why assemblies fail, then designing the fix.</p>
+          <p class="ch-role">Internship · <b>Mechanical Engineering Intern</b>, Jun – Aug 2025, Goleta, CA</p>
         </div>
       </div>
       <div class="ch-body">
         <div class="ch-col ch-copy-col">
         <div class="ch-copy reveal">
-          <p class="ch-hook">Finding out why assemblies fail, then designing the fix.</p>
           <p class="ch-prose">I worked on the deployable solar arrays that fly on the Cygnus cargo spacecraft. I ran component and process experiments for assembly failure analysis, centered on the hinge limit switch, let the data point to root causes, then fed what we learned back into hardware and drawings.</p>
           <ul class="bullets">
             <li>Used regression and classification to find root causes of assembly failures, cutting production time and material cost.</li>
@@ -346,20 +353,18 @@
     </div>
   </article>
   <!-- 03 GENENTECH CAPSTONE -->
-  <article class="chapter tint" id="genentech" aria-labelledby="ch5-title">
+  <article class="chapter" id="genentech" aria-labelledby="ch5-title">
     <div class="wrap">
       <div class="ch-top reveal">
-        <span class="ch-num" aria-hidden="true">03</span>
         <div>
-          <p class="ch-kind">Senior capstone, in progress</p>
           <h3 class="ch-title ch-title-logo" id="ch5-title"><img src="assets/logos/genentech.svg" alt="Genentech"></h3>
-          <p class="ch-role"><b>Team iME8</b>, 2026 – 2027, sponsored by Genentech</p>
+          <p class="ch-hook">An xArm 6 that scoops, taps and stops on target.</p>
+          <p class="ch-role">Senior capstone, in progress · <b>Team iME8</b>, 2026 – 2027, sponsored by Genentech</p>
         </div>
       </div>
       <div class="ch-body">
         <div class="ch-col ch-copy-col">
         <div class="ch-copy reveal">
-          <p class="ch-hook">An xArm 6 that scoops, taps and stops on target.</p>
           <p class="ch-prose">For my senior capstone, sponsored by Genentech, my team is building a closed-loop robotic workcell in which an xArm 6 arm scoops pharmaceutical powders with a spatula and dispenses them onto an analytical balance to targets from 0.1 to 100 g at 0.01 g resolution.</p>
           <ul class="bullets">
             <li>I researched and wrote the team's setup guides for running ROS 2 Humble in a Docker container and bringing up the xArm 6 in simulation with the manufacturer's MoveIt packages, the base every scale, camera and arm node builds on.</li>
@@ -437,18 +442,16 @@
   <article class="chapter block flip" id="begley-lab" aria-labelledby="ch4-title">
     <div class="wrap">
       <div class="ch-top reveal">
-        <span class="ch-num" aria-hidden="true">04</span>
         <div>
-          <p class="ch-kind">Research</p>
           <h3 class="ch-title" id="ch4-title">Begley Lab, UCSB</h3>
-          <p class="ch-role"><b>Undergraduate Research Assistant</b>, Jan – Jun 2026, Santa Barbara, CA</p>
+          <p class="ch-hook">Teaching a robot arm to run materials tests on its own.</p>
+          <p class="ch-role">Research · <b>Undergraduate Research Assistant</b>, Jan – Jun 2026, Santa Barbara, CA</p>
         </div>
         <div class="ch-logo seal"><img src="assets/logos/ucsb-seal.png" alt="University of California, Santa Barbara seal" loading="lazy"></div>
       </div>
       <div class="ch-body">
         <div class="ch-col ch-copy-col">
         <div class="ch-copy reveal">
-          <p class="ch-hook">Teaching a robot arm to run materials tests on its own.</p>
           <p class="ch-prose">I built the automation around a materials-testing workbench: cameras that know what the bench and robot are doing, an arm that runs the test sequence, and a data flow that turns results into answers.</p>
           <ul class="bullets">
             <li>Developed an automated system that monitors workbench status and robot movements with a custom camera sensor suite.</li>
@@ -499,12 +502,12 @@
                 <circle class="an blink" cx="0" cy="0" r="3" style="fill:var(--g-acc)"/>
                 <rect x="-12" y="16" width="24" height="16" rx="3" fill="#EDE9E1"/><circle cx="0" cy="24" r="4.5" fill="#14181C"/><circle cx="0" cy="24" r="2.2" style="fill:var(--g-acc)"/>
               </g>
-              <text x="330" y="104" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#B5B0A6">gantry camera, homed on limit switches</text>
+              <text x="330" y="104" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" fill="#B5B0A6">gantry camera, homed on limit switches</text>
               <!-- bench -->
               <line x1="30" y1="250" x2="490" y2="250" stroke="#EDE9E1" stroke-width="2"/>
               <rect x="62" y="230" width="70" height="20" rx="3" fill="#2A2F35" stroke="#B5B0A6" stroke-width="1.5"/>
               <g fill="#6FB3A8"><rect x="70" y="220" width="10" height="10"/><rect x="86" y="220" width="10" height="10"/><rect x="102" y="220" width="10" height="10"/></g>
-              <text x="97" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#B5B0A6">specimens</text>
+              <text x="97" y="270" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" fill="#B5B0A6">specimens</text>
               <!-- robot arm (automated mode), links solved by script to carry the same sample -->
               <g id="dl-robot">
                 <rect x="183" y="118" width="10" height="132" rx="3" fill="#2A2F35" stroke="#EDE9E1" stroke-width="2"/>
@@ -515,36 +518,36 @@
                 <circle cx="188" cy="120" r="8" fill="#14181C" stroke="#EDE9E1" stroke-width="3"/>
               </g>
               <rect id="dl-sample" x="-5" y="-5" width="10" height="10" fill="#6FB3A8"/>
-              <text x="200" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#B5B0A6">loads + unloads</text>
+              <text x="200" y="270" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" fill="#B5B0A6">loads + unloads</text>
               <!-- test fixture -->
               <rect x="262" y="214" width="60" height="36" rx="4" fill="#2A2F35" stroke="#EDE9E1" stroke-width="2"/>
               <line class="an blink" x1="274" y1="224" x2="310" y2="224" style="stroke:var(--g-acc)" stroke-width="3"/>
-              <text x="292" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#B5B0A6">test fixture</text>
+              <text x="292" y="270" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" fill="#B5B0A6">test fixture</text>
               <!-- sort chute + bins -->
               <path d="M322 232 H352 M352 232 L378 212 M352 232 L378 246" fill="none" stroke="#B5B0A6" stroke-width="2"/>
-              <rect x="380" y="200" width="40" height="22" rx="4" fill="#2A2F35" stroke="#6FB3A8" stroke-width="1.5"/><text x="400" y="215" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6FB3A8">pass</text>
-              <rect x="380" y="234" width="40" height="22" rx="4" fill="#2A2F35" stroke="#F0766B" stroke-width="1.5"/><text x="400" y="249" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#F0766B">fail</text>
-              <text x="400" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#B5B0A6">sorted by result</text>
+              <rect x="380" y="200" width="40" height="22" rx="4" fill="#2A2F35" stroke="#6FB3A8" stroke-width="1.5"/><text x="400" y="215" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" fill="#6FB3A8">pass</text>
+              <rect x="380" y="234" width="40" height="22" rx="4" fill="#2A2F35" stroke="#F0766B" stroke-width="1.5"/><text x="400" y="249" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" fill="#F0766B">fail</text>
+              <text x="400" y="270" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" fill="#B5B0A6">sorted by result</text>
               <!-- feedback loop: fixture -> SQL -> gantry/arm -->
               <path class="an loop-dash" d="M292 214 V168 H452 V140" fill="none" style="stroke:var(--g-acc)" stroke-width="1.5" stroke-dasharray="5 5"/>
               <path d="M426 138 h54 a13 13 0 0 0 4 -25 a17 17 0 0 0 -31 -9 a14 14 0 0 0 -24 7 a12 12 0 0 0 -3 27 z" fill="#2A2F35" stroke="#EDE9E1" stroke-width="1.5" stroke-linejoin="round"/>
-              <text x="452" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#EDE9E1">SQL</text>
+              <text x="452" y="124" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="10" fill="#EDE9E1">SQL</text>
               <circle class="an blink" cx="472" cy="129" r="2.5" style="fill:var(--g-acc)"/>
-              <text x="452" y="154" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#B5B0A6">on the server</text>
+              <text x="452" y="154" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="8" fill="#B5B0A6">on the server</text>
               <path class="an loop-dash" d="M418 118 H208" fill="none" style="stroke:var(--g-acc)" stroke-width="1.5" stroke-dasharray="5 5"/>
               <path d="M210 113 L200 118 L210 123 Z" style="fill:var(--g-acc)"/>
-              <text x="300" y="164" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="9" style="fill:var(--g-acc)">result logged</text>
-              <text x="320" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" style="fill:var(--g-acc)">next move → arm + camera</text>
+              <text x="300" y="164" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" style="fill:var(--g-acc)">result logged</text>
+              <text x="320" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9" style="fill:var(--g-acc)">next move → arm + camera</text>
               <!-- status chips -->
-              <g font-family="IBM Plex Mono, monospace" font-size="9">
+              <g font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="9">
                 <rect x="30" y="296" width="104" height="24" rx="12" fill="#2A2F35"/><circle class="an blink" cx="44" cy="308" r="3" style="fill:var(--g-acc)"/><text x="54" y="312" fill="#EDE9E1">arm cycling</text>
                 <rect x="144" y="296" width="112" height="24" rx="12" fill="#2A2F35"/><circle class="an blink" cx="158" cy="308" r="3" style="fill:var(--g-acc)"/><text x="168" y="312" fill="#EDE9E1">gantry homed</text>
                 <rect x="266" y="296" width="112" height="24" rx="12" fill="#2A2F35"/><circle class="an blink" cx="280" cy="308" r="3" style="fill:var(--g-acc)"/><text x="290" y="312" fill="#EDE9E1">camera tracking</text>
                 <rect x="388" y="296" width="102" height="24" rx="12" fill="#2A2F35"/><circle class="an blink" cx="402" cy="308" r="3" style="fill:var(--g-acc)"/><text x="412" y="312" fill="#EDE9E1">SQL logging</text>
               </g>
               <!-- counter -->
-              <text x="30" y="372" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#EDE9E1" letter-spacing="-.02em"><tspan data-count-to="50000">50,000</tspan></text>
-              <text x="30" y="390" font-family="IBM Plex Mono, monospace" font-size="10" fill="#B5B0A6">material tests per day, potential · no lights, no breaks</text>
+              <text x="30" y="372" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-weight="700" font-size="30" fill="#EDE9E1" letter-spacing="-.02em"><tspan data-count-to="50000">50,000</tspan></text>
+              <text x="30" y="390" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif" font-size="10" fill="#B5B0A6">material tests per day, potential · no lights, no breaks</text>
             </svg>
             <figcaption class="fig-cap"><span><b>A dark lab.</b> People need the lights on; the cell does not. Gantry, arm, camera and fixture run the loop around the clock and log every result.</span><span class="live">illustration</span></figcaption>
           </figure>
@@ -561,17 +564,15 @@
   <article class="chapter" id="rocket" aria-labelledby="ch1-title">
     <div class="wrap">
       <div class="ch-top reveal">
-        <span class="ch-num" aria-hidden="true">05</span>
         <div>
-          <p class="ch-kind">Student rocketry team · HALO, a VTVL hopper</p>
           <h3 class="ch-title ch-title-logo lockup" id="ch1-title"><img src="assets/logos/gaucho-rocket-lockup.png" alt="Gaucho Rocket Project"></h3>
-          <p class="ch-role"><b>Vice President</b>, Sep 2024 – Jun 2026, UC Santa Barbara</p>
+          <p class="ch-hook">It's Just Rocket Science.</p>
+          <p class="ch-role">Student rocketry team · HALO, a VTVL hopper · <b>Vice President</b>, Sep 2024 – Jun 2026, UC Santa Barbara</p>
         </div>
       </div>
       <div class="ch-body">
         <div class="ch-col ch-copy-col">
         <div class="ch-copy reveal">
-          <p class="ch-hook">It's Just Rocket Science.</p>
           <p class="ch-prose">HALO is the team's vertical take-off, vertical landing vehicle: a ~3 kN nitrous oxide / isopropanol engine on a gimbal, four aluminum rails carrying the tanks and avionics, cold-gas roll thrusters and splayed landing legs, built for a stable hover and a ~100 m hop. As vice president I owned integration: structures, propulsion, actuators, sensors, custom PCBs, power electronics and controls had to fit, survive and work together.</p>
           <ul class="bullets">
             <li>Ran FEA and structural optimization to trade mass against stiffness, strength and factor of safety.</li>
@@ -670,18 +671,16 @@
   <article class="chapter block flip" id="shopping-cart" aria-labelledby="ch6-title">
     <div class="wrap">
       <div class="ch-top reveal">
-        <span class="ch-num" aria-hidden="true">06</span>
         <div>
-          <p class="ch-kind">Junior capstone</p>
           <h3 class="ch-title" id="ch6-title">Autonomous Shopping Cart</h3>
-          <p class="ch-role"><b>Team Zero</b>, Apr – Jun 2026, UC Santa Barbara</p>
+          <p class="ch-hook">A cart that picks one shopper out of a crowd and follows, with all of the intelligence on board.</p>
+          <p class="ch-role">Junior capstone · <b>Team Zero</b>, Apr – Jun 2026, UC Santa Barbara</p>
         </div>
         <div class="ch-logo coe"><img src="assets/logos/ucsb-coe-lockup.png" alt="UC Santa Barbara College of Engineering logo" loading="lazy"></div>
       </div>
       <div class="ch-body">
         <div class="ch-col ch-copy-col">
         <div class="ch-copy reveal">
-          <p class="ch-hook">A cart that picks one shopper out of a crowd and follows, with all of the intelligence on board.</p>
           <p class="ch-prose">Team Zero's junior capstone. The hardware is modest, a Raspberry Pi 5, an AI camera and an ESP32, so the project was really the software: on-device person detection and re-identification, a tracking lock that survives occlusion, and self-tuning motion control, all at 30 fps with no cloud.</p>
           <ul class="bullets">
             <li><b>Perception:</b> YOLO11n runs on the IMX500 camera's own neural processor, ByteTrack tracks everyone in view, and a regression-trained color-fingerprint matcher re-identifies the shopper after occlusions. Everyone else becomes an obstacle.</li>
@@ -689,8 +688,8 @@
             <li><b>Learning:</b> the cart learns its own linear and angular momentum from every stop and turn and brakes early to land on target, with no calibration session. Return-home runs on dead-reckoned odometry with wheel-slip rejection.</li>
           </ul>
           <div class="ch-links">
-            <a class="pill-btn solid" href="https://terrencelei.github.io/Autonomous-Shopping-Cart/" target="_blank" rel="noopener">See the project site</a>
-            <a class="pill-btn" href="https://github.com/terrencelei/Autonomous-Shopping-Cart" target="_blank" rel="noopener">View the code</a>
+            <a class="btn" href="https://terrencelei.github.io/Autonomous-Shopping-Cart/" target="_blank" rel="noopener">See the project site</a>
+            <a class="btn ghost" href="https://github.com/terrencelei/Autonomous-Shopping-Cart" target="_blank" rel="noopener">View the code</a>
           </div>
           <p class="credit">Team Zero: Terrence Lei, Jonah Lee, Damian Martinez, Jack Lei.</p>
         </div>
@@ -793,7 +792,7 @@
 </section>
 
 <!-- ============ EXPERIENCE + EDUCATION ============ -->
-<section id="experience" class="sec chapter tint" style="padding:104px 0" aria-labelledby="exp-title">
+<section id="experience" class="sec band" aria-labelledby="exp-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="sec-title" id="exp-title">Experience</h2>
@@ -865,7 +864,7 @@
 </section>
 
 <!-- ============ INTERESTS ============ -->
-<section id="interests" class="sec" aria-labelledby="int-title">
+<section id="interests" class="sec band" aria-labelledby="int-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="sec-title" id="int-title">Off the clock</h2>
@@ -897,12 +896,12 @@
 <footer id="contact" class="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 class="contact-title reveal" id="contact-title">Let's talk.</h2>
-    <a class="contact-mail reveal" href="mailto:terrencelei@ucsb.edu">terrencelei@ucsb.edu</a>
+    <a class="contact-mail link-more reveal" href="mailto:terrencelei@ucsb.edu">terrencelei@ucsb.edu <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <p class="lead reveal">Open to new-grad mechanical engineering and robotics roles from June 2027.</p>
-    <div class="hero-cta reveal" style="margin-top:0">
-      <a class="pill-btn ink" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
-      <a class="pill-btn" href="https://www.linkedin.com/in/terrencelei" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="pill-btn" href="https://github.com/terrencelei" target="_blank" rel="noopener">GitHub</a>
+    <div class="contact-cta reveal">
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/terrencelei" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/terrencelei" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="foot">
       <span>&copy; <span id="year">2026</span> Terrence Lei</span>
@@ -911,6 +910,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=202610182120"></script>
+<script src="main.js?v=202611301745"></script>
 </body>
 </html>
